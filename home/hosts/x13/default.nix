@@ -100,6 +100,11 @@
         };
       };
     starship.package = pkgs.unstable.starship;
+    gh = {
+      enable = true;
+      extensions = [ pkgs.unstable.gh-stack ];
+    };
+    gh-dash.enable = true;
     ghostty.enable = true;
     opencode = {
       enable = true;

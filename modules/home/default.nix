@@ -16,6 +16,7 @@
     ./firefox
     ./fzf
     ./gh
+    ./gh-dash
     ./ghostty
     ./granted
     ./git
