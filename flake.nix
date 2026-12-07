@@ -7,8 +7,8 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable-small.url = "github:nixos/nixpkgs/nixos-unstable-small";
     nixpkgs-personal.url = "github:timhourigan/nixpkgs/master";
-    # Pinning to zigbee2mqtt 2.14.3 - https://github.com/NixOS/nixpkgs/pull/582761
-    nixpkgs-pinned.url = "github:nixos/nixpkgs?rev=d028d825b0339998eacbcefbe4023f3419a537de";
+    # Pinning to zigbee2mqtt 2.14.4 - https://github.com/NixOS/nixpkgs/pull/596482
+    nixpkgs-pinned.url = "github:nixos/nixpkgs?rev=5a040df14580a459cf77f9e33045bbb2955e1a15";
 
     # Community packages
     nur = {
