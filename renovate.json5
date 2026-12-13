@@ -28,12 +28,13 @@
         {
             // Container image versions are centralised in hosts/common/options.nix
             // under custom.images.*, so this is the only file that needs scanning.
+            // Each tracked image's default is preceded by a
+            // `# renovate: datasource=<name>` comment.
             customType: "regex",
             managerFilePatterns: ["/^hosts/common/options\\.nix$/"],
             matchStrings: [
-                'default = "(?<depName>[^:"]+):(?<currentValue>[^"]+)";\\s*\\n\\s*description = "[^"]*container image"',
+                '#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s*\\n\\s*default = "(?<depName>[^:"]+):(?<currentValue>[^"]+)";',
             ],
-            datasourceTemplate: "docker",
         },
     ],
 
