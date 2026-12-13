@@ -45,7 +45,7 @@
     wantedBy = [ "graphical-session.target" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.xorg.xhost}/bin/xhost +si:localuser:%u";
+      ExecStart = "${pkgs.xhost}/bin/xhost +si:localuser:%u";
       RemainAfterExit = true;
     };
   };

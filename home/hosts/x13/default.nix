@@ -99,7 +99,6 @@
           init_hooks = "${base_hooks} && ${bash_hook}";
         };
       };
-    starship.package = pkgs.unstable.starship;
     gh = {
       enable = true;
       extensions = [

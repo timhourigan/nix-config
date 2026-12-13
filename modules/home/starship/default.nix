@@ -8,7 +8,7 @@
 let
   cfg = config.modules.home.starship;
 
-  # WORKAROUND - Starship (as of 1.27.0) has no rate-limit statusline module
+  # WORKAROUND - Starship (as of 1.28.0) has no rate-limit statusline module
   # (only claude_model/claude_context/claude_cost), so wrap its Claude Code
   # statusline output with 5-hour/7-day rate limit usage, parsed from the
   # same JSON Claude Code sends on stdin.

@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, lib, ... }:
 
 let
   cfg = config.modules.packages.solaar;
@@ -19,10 +14,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = with pkgs; [
-      solaar
-    ];
-    hardware.logitech.wireless.enable = true;
-    hardware.logitech.wireless.enableGraphical = true;
+    # TODO - Consider adding `programs.solaar.userService.enable`, to start Solaar at login
+    programs.solaar.enable = true;
   };
 }
