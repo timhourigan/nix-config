@@ -3,12 +3,22 @@
     extends: ["config:recommended"],
     semanticCommits: "enabled",
     assignees: ["timhourigan"],
+    timezone: "Europe/Dublin",
 
-    // Keep flake.lock inputs up to date via `nix flake update`, weekly.
-    // rebaseWhen "never" so the PR is created once and left alone, instead
+    // Nix manager: bumps flake input URLs (e.g. nixos-26.05 -> nixos-26.11).
+    // rebaseWhen "never" so a PR is created once and left alone, instead
     // of Renovate silently force-pushing a new hash into it whenever
     // upstream moves again before it's merged.
     nix: {
+        enabled: true,
+        schedule: ["before 6am on thursday"],
+        rebaseWhen: "never",
+    },
+
+    // Refresh all flake.lock inputs (`nix flake update`) weekly. The nix
+    // manager alone never does this for branch-tracking inputs.
+    // flake.lock is the only lock file in the repo, so this only affects Nix.
+    lockFileMaintenance: {
         enabled: true,
         schedule: ["before 6am on thursday"],
         rebaseWhen: "never",
@@ -19,7 +29,7 @@
             // Container image versions are centralised in hosts/common/options.nix
             // under custom.images.*, so this is the only file that needs scanning.
             customType: "regex",
-            fileMatch: ["^hosts/common/options\\.nix$"],
+            managerFilePatterns: ["/^hosts/common/options\\.nix$/"],
             matchStrings: [
                 'default = "(?<depName>[^:"]+):(?<currentValue>[^"]+)";\\s*\\n\\s*description = "[^"]*container image"',
             ],
