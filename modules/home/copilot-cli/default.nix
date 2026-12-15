@@ -37,7 +37,7 @@ in
       settings = lib.mkOption {
         inherit (jsonFormat) type;
         default = { };
-        description = "JSON configuration written to config.json";
+        description = "JSON configuration written to settings.json";
       };
 
       context = lib.mkOption {

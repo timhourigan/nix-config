@@ -21,6 +21,8 @@ in
       tmux = {
         enableShellIntegration = true;
       };
+      # Leave Ctrl-R (history search) to Atuin, if it's enabled
+      historyWidget.command = lib.mkIf config.modules.home.atuin.enable "";
     };
   };
 }

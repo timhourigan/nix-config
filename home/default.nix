@@ -26,7 +26,7 @@
     config = {
       allowUnfree = true;
       permittedInsecurePackages = [
-        "ventoy-1.1.12" # https://github.com/ventoy/Ventoy/issues/3224
+        "ventoy-1.1.18" # https://github.com/ventoy/Ventoy/issues/3224
       ];
     };
   };

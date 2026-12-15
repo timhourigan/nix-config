@@ -45,8 +45,6 @@ in
           eamodio.gitlens
           donjayamanne.githistory
           # Github
-          github.copilot
-          github.copilot-chat
           github.vscode-pull-request-github
           github.vscode-github-actions
           # Editor appearance
