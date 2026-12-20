@@ -38,7 +38,7 @@ jobs:
           - host: x13
             runner: ubuntu-latest
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - name: Free up disk space
         # https://github.com/jlumbroso/free-disk-space
@@ -74,4 +74,4 @@ jobs:
           USER: ${{ matrix.user }}
           HOSTNAME: ${{ matrix.host }}
           NIX_OUTPUT_MONITOR: ""
-        timeout-minutes: 15
+        timeout-minutes: 25
