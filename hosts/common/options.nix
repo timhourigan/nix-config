@@ -24,7 +24,7 @@
         homeAssistant = lib.mkOption {
           type = lib.types.str;
           # renovate: datasource=docker
-          default = "ghcr.io/home-assistant/home-assistant:2026.12.2";
+          default = "ghcr.io/home-assistant/home-assistant:2026.12.3";
           description = "Home Assistant container image";
         };
         nebulaSync = lib.mkOption {
