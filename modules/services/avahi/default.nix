@@ -44,12 +44,14 @@ in
     services.avahi = {
       enable = true;
       inherit (cfg) nssmdns4;
-      publish = {
-        enable = cfg.enablePublish;
-        addresses = cfg.enablePublishAddresses;
-        domain = cfg.enablePublishDomain;
+      settings = {
+        publish = {
+          disable-publishing = !cfg.enablePublish;
+          publish-addresses = cfg.enablePublishAddresses;
+          publish-domain = cfg.enablePublishDomain;
+        };
+        reflector.enable-reflector = cfg.enableReflector;
       };
-      reflector = cfg.enableReflector;
     };
   };
 }

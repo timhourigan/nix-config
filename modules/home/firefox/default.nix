@@ -25,7 +25,7 @@ in
         # If MacOS, use Home Manager default
         # else (if Linux), use new default regardless of HM state version
         default =
-          if pkgs.stdenv.isDarwin then
+          if pkgs.stdenv.hostPlatform.isDarwin then
             null
           else
             "${lib.removePrefix "${config.home.homeDirectory}/" config.xdg.configHome}/mozilla/firefox";
