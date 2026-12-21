@@ -17,7 +17,7 @@
         pihole = lib.mkOption {
           type = lib.types.str;
           # renovate: datasource=docker
-          default = "docker.io/pihole/pihole:2026.11.0";
+          default = "docker.io/pihole/pihole:2026.12.0";
           description = "Pi-hole container image";
         };
         # https://github.com/home-assistant/core/releases
