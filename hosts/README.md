@@ -49,22 +49,19 @@
 
 ### On new host
 
-- Install NixOS on the new host, using a bootable USB
+- (Preferred) Switch the host to using UEFI in the BIOS. It may be necessary to
+  disable secure boot, if it is enabled.
+
+- Install NixOS on the new host, using a bootable USB (select it under UEFI)
 
   - Dependent on the hardware, it may be necessary to try different USB options
     e.g. Ventoy, dd copied image, Balena Etcher copied image
 
-- Login and temporarily install `vim`
+- Login and temporarily install the required tools
 
   ```shell
-  nix-shell -p vim
+  nix-shell -p git gnumake vim
   ```
-
-- Modify the `/etc/nixos/configuration.nix` with `sudo vim`
-
-  - To change the hostname to the new name
-  - To enable SSH
-  - Install git gnumake vim
 
 - Clone this repository to `~/git/nix-config`
 
@@ -73,19 +70,32 @@
 - Build the changes and switch to them
 
   ```shell
+  # Switch to the clone, if not already in it
   cd ~/git/nix-config
-  sudo nixos-rebuild switch
+
+  # Temporarily change the host name
+  sudo hostname <hostname>
+
+  # Bootstrap Home Manager
+  make bootstrap-hm
+
+  # Build and switch
+  make build
+  make switch-hm
+  sudo make switch-nixos
   ```
 
 - Commit the changes to the branch
 
 ### Labels
 
-- Optionally label the filesystem partitions by booting into a live linux distro
+- Optionally label the filesystem partitions, while still in the install session
 
   ```shell
   # See existing labels
   lsblk -f
+
+  nix-shell -p dosfstools e2fsprogs
 
   # Label fat device (pkg dosfstools)
   sudo fatlabel /dev/<partition> "boot"
@@ -116,7 +126,7 @@
 
   ```shell
   cd ~/git/nix-config
-  sudo nixos-rebuild switch
+  sudo make switch-nixos
   ```
 
 - Commit the changes to the branch

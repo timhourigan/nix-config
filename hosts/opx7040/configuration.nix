@@ -1,4 +1,4 @@
-{ outputs, ... }:
+{ config, outputs, ... }:
 
 {
   imports = [
@@ -39,7 +39,16 @@
     desktops.xfce.enable = true;
     secrets.sops-nix.enable = true;
     services = {
+      birdnet-go = {
+        enable = true;
+        openFirewall = true;
+        image = config.custom.images.birdnetGo;
+      };
       glances.enable = true;
+      podman = {
+        enable = true;
+        autoPrune = true;
+      };
       ssh.enable = true;
     };
     system = {
