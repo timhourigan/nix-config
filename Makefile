@@ -1,5 +1,8 @@
 HOSTNAME?=$(shell hostname)
 
+# Enable flakes for hosts without them configured e.g. when bootstrapping
+export NIX_CONFIG=extra-experimental-features = nix-command flakes
+
 CLAUDE_CODE_RELEASES=https://downloads.claude.ai/claude-code-releases
 CLAUDE_CODE_MANIFEST=overlays/claude-code-manifest.json
 
