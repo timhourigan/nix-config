@@ -77,10 +77,6 @@
           modules = [ ./hosts/mm/configuration.nix ];
           specialArgs = { inherit inputs outputs; };
         };
-        opx7040 = nixpkgs.lib.nixosSystem {
-          modules = [ ./hosts/opx7040/configuration.nix ];
-          specialArgs = { inherit inputs outputs; };
-        };
         opx7070 = nixpkgs.lib.nixosSystem {
           modules = [ ./hosts/opx7070/configuration.nix ];
           specialArgs = { inherit inputs outputs; };
@@ -148,14 +144,6 @@
           modules = [
             ./home
             ./home/hosts/mm
-          ];
-          extraSpecialArgs = { inherit inputs outputs; };
-        };
-        "timh@opx7040" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
-          modules = [
-            ./home
-            ./home/hosts/opx7040
           ];
           extraSpecialArgs = { inherit inputs outputs; };
         };
