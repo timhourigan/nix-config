@@ -1,44 +1,61 @@
 # nix-config
 
-NixOS and Home-Manager configuration.
+Opinionated NixOS and standalone Home Manager configuration for personal
+machines and home servers. The Home Manager configuration also runs on
+non-NixOS Linux and macOS.
 
-## Update NixOS Configuration
+## Layout
 
-- Build:
+- `hosts/<hostname>/` - NixOS configuration per host
+- `hosts/common/` - NixOS configuration shared by all hosts
+- `home/` - Home Manager configuration, with per-host overrides in `home/hosts/`
+- `modules/` - Reusable NixOS and Home Manager modules
+- `overlays/` - Package overlays (`pkgs.unstable`, `pkgs.pinned`)
+- `secrets/` - sops-nix encrypted secrets
+
+## Usage
+
+The `make` targets use the current host and user. See `make help` for all targets.
 
 ```shell
-nixos-rebuild build --flake .#<hostname>
+make build-nixos   # Build NixOS configuration
+make switch-nixos  # Switch NixOS configuration (requires sudo)
+make build-hm      # Build Home Manager configuration
+make switch-hm     # Switch Home Manager configuration
+make bootstrap-hm  # First Home Manager switch, on hosts without it installed
 ```
 
-- Switch (usually requires `sudo`):
+Without `make`:
 
 ```shell
 nixos-rebuild switch --flake .#<hostname>
-```
-
-## Update Home-Manager Configuration
-
-- Build:
-
-```shell
-home-manager build --flake .#<username>@<hostname>
-```
-
-- Switch:
-
-```shell
 home-manager switch --flake .#<username>@<hostname>
 ```
 
-## Update flake.lock file
+## Updates
+
+Renovate opens PRs for flake inputs, a weekly `flake.lock` refresh and container
+image tags. To update manually:
 
 ```shell
-nix flake update
+make lock           # Update flake.lock
+make update-claude  # Update the Claude Code manifest
 ```
 
-## Make Options
+## Development
 
 ```shell
-> make help
-...
+nix develop  # Installs the pre-commit hooks
+make hooks   # Run the hooks against all files
+make format  # Format source
+make test    # nix flake check
 ```
+
+CI builds every NixOS and Home Manager configuration on each PR and pushes the
+results to the personal Cachix cache.
+
+## Further Reading
+
+- [Adding a new host](hosts/README.md)
+- [Secrets](secrets/README.md)
+- [Home Manager](home/README.md)
