@@ -3,6 +3,7 @@
 {
   imports = [
     ./avahi
+    ./birdnet-go
     ./caddy
     ./chrony
     ./displaylink

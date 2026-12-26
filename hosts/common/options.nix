@@ -33,6 +33,13 @@
           default = "ghcr.io/lovelaze/nebula-sync:v0.11.3";
           description = "Nebula-Sync container image";
         };
+        # https://github.com/tphakala/birdnet-go/releases
+        birdnetGo = lib.mkOption {
+          type = lib.types.str;
+          # renovate: datasource=docker
+          default = "ghcr.io/tphakala/birdnet-go:20261122";
+          description = "BirdNET-Go container image";
+        };
       };
     };
   };
