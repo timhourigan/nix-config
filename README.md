@@ -10,7 +10,7 @@ non-NixOS Linux and macOS.
 - `hosts/common/` - NixOS configuration shared by all hosts
 - `home/` - Home Manager configuration, with per-host overrides in `home/hosts/`
 - `modules/` - Reusable NixOS and Home Manager modules
-- `overlays/` - Package overlays (`pkgs.unstable`, `pkgs.pinned`)
+- `overlays/` - Package overlays e.g. `pkgs.unstable`, `pkgs.pinned`
 - `secrets/` - sops-nix encrypted secrets
 
 ## Usage
