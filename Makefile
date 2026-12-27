@@ -25,13 +25,13 @@ build-nixos: ## Build NixOS configuration
 	nixos-rebuild build --flake . $(NIX_OUTPUT_MONITOR)
 
 # TODO: Add `bri7`
+NIXOS_TARGET_HOSTS=m625q.lan mm.lan opx7040.lan opx7070.lan sid.lan x13
+
 .PHONY: build-nixos-all
 build-nixos-all: ## Build NixOS configuration for all hosts
-	nixos-rebuild build --flake . --target-host m625q.lan $(NIX_OUTPUT_MONITOR)
-	nixos-rebuild build --flake . --target-host mm.lan $(NIX_OUTPUT_MONITOR)
-	nixos-rebuild build --flake . --target-host opx7070.lan $(NIX_OUTPUT_MONITOR)
-	nixos-rebuild build --flake . --target-host sid.lan $(NIX_OUTPUT_MONITOR)
-	nixos-rebuild build --flake . --target-host x13 $(NIX_OUTPUT_MONITOR)
+	for host in $(NIXOS_TARGET_HOSTS); do \
+		nixos-rebuild build --flake . --target-host $$host $(NIX_OUTPUT_MONITOR) || exit 1; \
+	done
 
 .PHONY: build-nixos-dry-run
 build-nixos-dry-run: ## Build NixOS configuration (dry-run)
