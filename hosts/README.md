@@ -157,28 +157,6 @@
 
 ### Secrets
 
-All hosts need this, as `hosts/common` uses a secret for systemd failure
-notifications.
-
-- On the new host, get its public age key, generated from its SSH host key
-
-  ```shell
-  nix run nixpkgs#ssh-to-age -- -i /etc/ssh/ssh_host_ed25519_key.pub
-  ```
-
-- On the existing host with the user age key, add the new key to
-  `.sops.yaml` under both `keys` and `creation_rules`, then re-encrypt
-  the secrets for it
-
-  ```shell
-  make update-secrets
-  ```
-
-- On the existing host, commit the changes to the branch and push it
-
-- On the new host, pull the changes and switch to them
-
-  ```shell
-  git pull
-  sudo make switch-nixos
-  ```
+- Add the host key, so the host can decrypt the secrets, see
+  [Adding a Host Key](../secrets/README.md#adding-a-host-key). All hosts need
+  this, as `hosts/common` uses a secret for systemd failure notifications.

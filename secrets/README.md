@@ -1,29 +1,95 @@
 # Secrets
 
-- Uses [sops-nix](https://github.com/Mic92/sops-nix) and [age encryption](https://github.com/FiloSottile/age).
+Secrets are managed with [sops-nix](https://github.com/Mic92/sops-nix) and
+[age encryption](https://github.com/FiloSottile/age). They are stored encrypted
+in `secrets/secrets.yaml`, for the public keys listed in `.sops.yaml`: user keys
+for editing the secrets, and host keys for decrypting them on each host.
 
-## Repository Basic Setup
+## Editing Secrets
 
-### Create Age Keys
+Both commands require a private key, whose public key is in `.sops.yaml`.
+
+```shell
+# Create/Modify secrets in the default editor
+make modify-secrets
+
+# Re-encrypt the secrets, after adding/removing keys in `.sops.yaml`
+make update-secrets
+```
+
+## Adding a User Key
 
 ```shell
 # Create path for Age key
 mkdir -p ~/.config/sops/age
 
-# Create a private key - Taking note of the public key displayed
+# Create a private key - Prints the public key: age1...
 nix shell nixpkgs#age -c age-keygen -o ~/.config/sops/age/keys.txt
-age1...
 
-# Optional - If the public key needs to be retrieved at a later point,
-# use the following command
+# Optional - Print the public key again at a later point: age1...
 nix shell nixpkgs#age -c age-keygen -y ~/.config/sops/age/keys.txt
-age1...
 ```
 
-### Create SOPS Configuration
+- Add the public key (**Not** the private key) to `.sops.yaml`, under both
+  `keys` and `creation_rules`
 
-- Create a `.sops.yaml` file (at the root of the nix-config folder, alongside `flakes.nix`)
-- Add the public key under keys (**Not** the private key)
+- On a machine with a key already in `.sops.yaml`, re-encrypt the secrets with
+  `make update-secrets` and commit the changes
+
+## Adding a Host Key
+
+Hosts decrypt secrets using their SSH host key, converted to an age key. All
+hosts need this, as `hosts/common` uses a secret for systemd failure
+notifications.
+
+- On the new host, get its public age key, generated from its SSH host key
+
+  ```shell
+  nix run nixpkgs#ssh-to-age -- -i /etc/ssh/ssh_host_ed25519_key.pub
+  ```
+
+- On the existing host with the user age key, add the new key to
+  `.sops.yaml` under both `keys` and `creation_rules`, then re-encrypt
+  the secrets for it
+
+  ```shell
+  make update-secrets
+  ```
+
+- On the existing host, commit the changes to the branch and push it
+
+- On the new host, pull the changes and switch to them
+
+  ```shell
+  git pull
+  sudo make switch-nixos
+  ```
+
+## Using Secrets in Nix
+
+```nix
+{ config, ... }:
+
+{
+  modules.secrets.sops-nix.enable = true;
+
+  # Declare the secret, by its key in `secrets/secrets.yaml`
+  sops.secrets."freshrss/password" = {
+    owner = "freshrss";
+  };
+
+  # Reference the path of the decrypted secret
+  modules.services.freshrss.passwordFile = config.sops.secrets."freshrss/password".path;
+}
+```
+
+See `modules/secrets/sops-nix/default.nix`, `hosts/common/secrets.nix` and
+`hosts/opx7070/configuration.nix` for examples.
+
+## Setup From Scratch
+
+For a new repository, create a `.sops.yaml` alongside `flake.nix`, with the
+public key, then create the secrets file with `make modify-secrets`.
 
 <!--- editorconfig-checker-disable --->
 
@@ -33,8 +99,8 @@ keys:
 creation_rules:
   - path_regex: secrets/secrets.yaml$
     key_groups:
-      age:
-        - *primary
+      - age:
+          - *primary
 ```
 
 <!--- editorconfig-checker-enable --->
@@ -42,22 +108,3 @@ creation_rules:
 > [!NOTE]
 > This is a basic example. See `.sops.yaml` in this repository, for a more
 > complete setup, with multiple public keys from users and hosts.
-
-### Create Secrets
-
-```shell
-# Create a secrets folder alongside `.sops.yaml`
-mkdir secrets
-
-# Create/Modify the secrets file
-nix shell nixpkgs#sops -c sops secrets/secrets.yaml
-# Add secrets to yaml in the default editor and save the file
-
-# Optional - Update secrets if adding/removing keys to `.sops.yaml`
-> nix shell nixpkgs#sops -c sops updatekeys secrets/secrets.yaml
-```
-
-## Nix Configuration
-
-See `flake.nix`, `modules/secrets/sops-nix.nix` and `hosts/opx7070/configuration.nix`,
-as an example.
