@@ -10,6 +10,7 @@ keys:
       - &bri7 age14y2p70kplku3suclt80x7krmktpm4ec0f3scnvwdpaz5vfkunyqs2qux75
       - &m625q age1c6wlttxq8wvyxznjjwymadwjk376t6vvy2cnzqtmzcdejkr7548sadp97s
       - &mm age1wkmpcgf5v7gdpumgjrl7vlkvt29dg2ex0y5vtku5y99apex9zp6q5ckm53
+      - &opx7040 age1ujvuudkjcj76s3gzlyhme0rvsz7rr4s8texszjpavurenz72v5psc8vkyl
       - &opx7070 age1k890jnlyhnv0lcl64ymqzn9mfaf6v98w3c2n5qs473cu2gyyr99s9uw9va
       - &sid age1ykrjzhy6y3c03erc6j6sfswpmd0me6ecmq5z9kt0687zglrdna4qkmdy2a
       - &x13 age1u607fee8zt995gmlkz74hku7q5j2pnd8d6vjfkey27xn495k4chq88zj4m
@@ -23,6 +24,7 @@ creation_rules:
           - *bri7
           - *m625q
           - *mm
+          - *opx7040
           - *opx7070
           - *sid
           - *x13
