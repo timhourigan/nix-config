@@ -39,6 +39,7 @@
     desktops.xfce.enable = true;
     secrets.sops-nix.enable = true;
     services = {
+      avahi.enable = true;
       birdnet-go = {
         enable = true;
         openFirewall = true;
@@ -52,12 +53,16 @@
       ssh.enable = true;
     };
     system = {
+      autoUpgrade = {
+        enable = true;
+        flake = "github:timhourigan/nix-config";
+      };
       gc.enable = true;
       optimise.enable = true;
     };
   };
 
-  # zram swap / RAM disk
+  # Compressed RAM swap, used before disk swap
   zramSwap.enable = true;
 
   # Secrets
