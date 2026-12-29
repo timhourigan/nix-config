@@ -108,6 +108,8 @@ in
             language_servers = [ "nixd" ];
             formatter.external.command = "nixfmt";
           };
+          # Prettier's YAML style conflicts with yamllint
+          YAML.format_on_save = "off";
         };
       };
     };

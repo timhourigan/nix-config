@@ -1,108 +1,61 @@
 # nix-config
 
-NixOS and Home-Manager configuration.
+Opinionated NixOS and standalone Home Manager configuration for personal
+machines and home servers. The Home Manager configuration also runs on
+non-NixOS Linux and macOS.
 
-## Update NixOS Configuration
+## Layout
 
-- Build:
+- `hosts/<hostname>/` - NixOS configuration per host
+- `hosts/common/` - NixOS configuration shared by all hosts
+- `home/` - Home Manager configuration, with per-host overrides in `home/hosts/`
+- `modules/` - Reusable NixOS and Home Manager modules
+- `overlays/` - Package overlays e.g. `pkgs.unstable`, `pkgs.pinned`
+- `secrets/` - sops-nix encrypted secrets
+
+## Usage
+
+The `make` targets use the current host and user. See `make help` for all targets.
 
 ```shell
-nixos-rebuild build --flake .#<hostname>
+make build-nixos   # Build NixOS configuration
+make switch-nixos  # Switch NixOS configuration (requires sudo)
+make build-hm      # Build Home Manager configuration
+make switch-hm     # Switch Home Manager configuration
+make bootstrap-hm  # First Home Manager switch, on hosts without it installed
 ```
 
-- Switch (usually requires `sudo`):
+Without `make`:
 
 ```shell
 nixos-rebuild switch --flake .#<hostname>
-```
-
-## Update Home-Manager Configuration
-
-- Build:
-
-```shell
-home-manager build --flake .#<username>@<hostname>
-```
-
-- Switch:
-
-```shell
 home-manager switch --flake .#<username>@<hostname>
 ```
 
-## Update flake.lock file
+## Updates
+
+Renovate opens PRs for flake inputs, a weekly `flake.lock` refresh and container
+image tags. To update manually:
 
 ```shell
-nix flake update
+make lock           # Update flake.lock
+make update-claude  # Update the Claude Code manifest
 ```
 
-## Secrets
-
-- Uses [sops-nix](https://github.com/Mic92/sops-nix) and [age encryption](https://github.com/FiloSottile/age).
-
-## Basic Setup
-
-### Create Age Keys
+## Development
 
 ```shell
-# Create path for Age key
-> mkdir -p ~/.config/sops/age
-
-# Create a private key - Taking note of the public key displayed
-> nix shell nixpkgs#age -c age-keygen -o ~/.config/sops/age/keys.txt
-age1...
-
-# Optional - If the public key needs to be retrieved at a later point,
-# use the following command
-> nix shell nixpkgs#age -c age-keygen -y ~/.config/sops/age/keys.txt
-age1...
+nix develop  # Installs the pre-commit hooks
+make hooks   # Run the hooks against all files
+make format  # Format source
+make test    # nix flake check
 ```
 
-### Create SOPS Configuration
+CI builds every NixOS and Home Manager configuration on each PR and pushes the
+results to the personal Cachix cache.
 
-- Create a `.sops.yaml` file (at the root of the nix-config folder, alongside `flakes.nix`)
-- Add the public key under keys (**Not** the private key)
+## Further Reading
 
-<!--- editorconfig-checker-disable --->
-
-```yaml
-keys:
-  - &primary age1...
-creation_rules:
-  - path_regex: secrets/secrets.yaml$
-    key_groups:
-      age:
-        - *primary
-```
-
-<!--- editorconfig-checker-enable --->
-
-> [!NOTE]
-> This is a basic example. See `.sops.yaml` in this repository, for a more
-> complete setup, with multiple public keys from users and hosts.
-
-### Create Secrets
-
-```shell
-# Create a secrets folder alongside `.sops.yaml`
-> mkdir secrets
-
-# Create/Modify the secrets file
-> nix shell nixpkgs#sops -c sops secrets/secrets.yaml
-# Add secrets to yaml in the default editor and save the file
-
-# Optional - Update secrets if adding/removing keys to `.sops.yaml`
-> nix shell nixpkgs#sops -c sops updatekeys secrets/secrets.yaml
-```
-
-### Nix Configuration
-
-See `flake.nix`, `modules/secrets/sops-nix.nix` and `hosts/opx7070/configuration.nix`,
-as an example.
-
-## Make Options
-
-```shell
-> make help
-...
-```
+- [Adding a new host](hosts/README.md)
+- [Secrets](secrets/README.md)
+- [Home Manager](home/README.md)

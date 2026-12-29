@@ -9,6 +9,7 @@
     # Apps
     audacity # Audio editor
     avidemux # Video editor
+    birdnet-analyzer # Bird sound identifier
     brasero # CD/DVD burner
     devede # CD/DVD creator
     font-manager # Font management

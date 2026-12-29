@@ -56,4 +56,9 @@ in
       config.allowUnfree = true;
     };
   };
+
+  # BirdNET-Analyzer at birdnet-analyzer
+  birdnet-analyzer = final: _prev: {
+    birdnet-analyzer = final.callPackage ./birdnet-analyzer.nix { };
+  };
 }

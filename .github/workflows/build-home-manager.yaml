@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         user: [timh]
-        host: [aarch64darwin-t, aarch64linux-t, amd64linux-t, bri7, m625q, mm, opx7070, sid, t490, x13]
+        host: [aarch64darwin-t, aarch64linux-t, amd64linux-t, bri7, m625q, mm, opx7040, opx7070, sid, t490, x13]
         include:
           - host: aarch64darwin-t
             runner: macos-latest
@@ -28,6 +28,8 @@ jobs:
           - host: m625q
             runner: ubuntu-latest
           - host: mm
+            runner: ubuntu-latest
+          - host: opx7040
             runner: ubuntu-latest
           - host: opx7070
             runner: ubuntu-latest

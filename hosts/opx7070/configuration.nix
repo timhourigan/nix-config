@@ -167,6 +167,7 @@ in
       music_assistant_env = { };
       "mqtt/valetudo/larry/password" = { };
       "mqtt/valetudo/harry/password" = { };
+      "mqtt/birdnet/shed/password" = { };
     };
   };
 

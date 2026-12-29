@@ -97,6 +97,13 @@ _:
             href = "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}";
           };
         }
+        {
+          "BirdNET-Go" = {
+            description = "Bird Song Detection";
+            icon = "sh-birdnet-go";
+            href = "{{HOMEPAGE_VAR_BIRDNET_URL}}";
+          };
+        }
       ];
     }
     {

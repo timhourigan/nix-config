@@ -83,7 +83,7 @@
     };
   };
 
-  # zram swap / RAM disk
+  # Compressed RAM swap, used before disk swap
   zramSwap.enable = true;
 
   # Secrets
