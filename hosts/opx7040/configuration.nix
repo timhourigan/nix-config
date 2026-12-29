@@ -43,7 +43,6 @@
       avahi.enable = true;
       birdnet-go = {
         enable = true;
-        openFirewall = true;
         image = config.custom.images.birdnetGo;
         clipsDir = "/mnt/data/birdnet-go/clips";
       };
@@ -61,6 +60,20 @@
       };
       gc.enable = true;
       optimise.enable = true;
+    };
+  };
+
+  # Reverse Proxy
+  networking.firewall.allowedTCPPorts = [ 80 ];
+  services.caddy = {
+    enable = true;
+    virtualHosts = {
+      # BirdNET-Go, for any hostname
+      ":80" = {
+        extraConfig = ''
+          reverse_proxy :${toString config.modules.services.birdnet-go.port}
+        '';
+      };
     };
   };
 
