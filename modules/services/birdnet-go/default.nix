@@ -137,6 +137,10 @@ in
       after = [ "nss-lookup.target" ];
       # Don't start until the clips directory's filesystem is mounted
       unitConfig.RequiresMountsFor = lib.mkIf (cfg.clipsDir != null) cfg.clipsDir;
+      # Create the clips directory once mounted, as tmpfiles may run first at boot for a `nofail` mount
+      preStart = lib.mkIf (cfg.clipsDir != null) (
+        lib.mkBefore "${config.systemd.package}/bin/systemd-tmpfiles --create --prefix=${cfg.clipsDir}"
+      );
     };
 
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];

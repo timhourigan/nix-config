@@ -44,6 +44,7 @@
         enable = true;
         openFirewall = true;
         image = config.custom.images.birdnetGo;
+        clipsDir = "/mnt/data/birdnet-go/clips";
       };
       glances.enable = true;
       podman = {
