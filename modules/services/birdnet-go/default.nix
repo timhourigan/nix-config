@@ -6,6 +6,7 @@
 
 let
   cfg = config.modules.services.birdnet-go;
+  stateDir = "/var/lib/birdnet-go";
 in
 {
   options = {
@@ -56,6 +57,16 @@ in
         type = lib.types.str;
         default = "ghcr.io/tphakala/birdnet-go:latest";
       };
+      uid = lib.mkOption {
+        description = "UID the app runs as in the container, and owner of its host directories";
+        type = lib.types.int;
+        default = 1000;
+      };
+      gid = lib.mkOption {
+        description = "GID the app runs as in the container, and group of its host directories";
+        type = lib.types.int;
+        default = 1000;
+      };
     };
   };
 
@@ -65,10 +76,12 @@ in
       containers.birdnet-go = {
         autoStart = true;
         volumes = [
-          "/var/lib/birdnet-go/config:/config"
-          "/var/lib/birdnet-go/data:/data"
+          "${stateDir}/config:/config"
+          "${stateDir}/data:/data"
         ];
         environment = cfg.environment // {
+          BIRDNET_UID = toString cfg.uid;
+          BIRDNET_GID = toString cfg.gid;
           BIRDNET_WEBSERVER_PORT = toString cfg.port;
         };
         inherit (cfg) environmentFiles;
@@ -85,16 +98,28 @@ in
       };
     };
 
-    systemd.services."${config.virtualisation.oci-containers.backend}-birdnet-go" = {
-      # Results in the creation of /var/lib/birdnet-go
-      # The container entrypoint sets ownership of /config and /data to BIRDNET_UID/GID
-      serviceConfig = {
-        StateDirectory = [
-          "birdnet-go"
-          "birdnet-go/config"
-          "birdnet-go/data"
-        ];
+    # Host directories owned by the app's UID/GID
+    # Not `StateDirectory`, as systemd would reset ownership to the unit's user (root) on each start,
+    # and the container entrypoint only partially restores it
+    systemd.tmpfiles.settings."10-birdnet-go" = {
+      "${stateDir}".d = {
+        user = "root";
+        group = "root";
+        mode = "0755";
       };
+      "${stateDir}/config".d = {
+        user = toString cfg.uid;
+        group = toString cfg.gid;
+        mode = "0750";
+      };
+      "${stateDir}/data".d = {
+        user = toString cfg.uid;
+        group = toString cfg.gid;
+        mode = "0750";
+      };
+    };
+
+    systemd.services."${config.virtualisation.oci-containers.backend}-birdnet-go" = {
       wants = [ "nss-lookup.target" ];
       after = [ "nss-lookup.target" ];
     };
