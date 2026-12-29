@@ -22,6 +22,8 @@
       outputs.overlays.unstable-small-packages
       # Allow pinned packages at pinned.<package>
       outputs.overlays.pinned-packages
+      # Allow BirdNET-Analyzer at birdnet-analyzer
+      outputs.overlays.birdnet-analyzer
     ];
     config = {
       allowUnfree = true;

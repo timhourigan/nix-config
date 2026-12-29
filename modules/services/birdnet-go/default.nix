@@ -57,6 +57,11 @@ in
         type = lib.types.str;
         default = "ghcr.io/tphakala/birdnet-go:latest";
       };
+      clipsDir = lib.mkOption {
+        description = "Host directory for audio clips, such as separate storage, or null to keep them in the data directory";
+        type = lib.types.nullOr lib.types.path;
+        default = null;
+      };
       uid = lib.mkOption {
         description = "UID the app runs as in the container, and owner of its host directories";
         type = lib.types.int;
@@ -78,7 +83,8 @@ in
         volumes = [
           "${stateDir}/config:/config"
           "${stateDir}/data:/data"
-        ];
+        ]
+        ++ lib.optional (cfg.clipsDir != null) "${cfg.clipsDir}:/data/clips";
         environment = cfg.environment // {
           BIRDNET_UID = toString cfg.uid;
           BIRDNET_GID = toString cfg.gid;
@@ -117,11 +123,20 @@ in
         group = toString cfg.gid;
         mode = "0750";
       };
+    }
+    // lib.optionalAttrs (cfg.clipsDir != null) {
+      "${cfg.clipsDir}".d = {
+        user = toString cfg.uid;
+        group = toString cfg.gid;
+        mode = "0750";
+      };
     };
 
     systemd.services."${config.virtualisation.oci-containers.backend}-birdnet-go" = {
       wants = [ "nss-lookup.target" ];
       after = [ "nss-lookup.target" ];
+      # Don't start until the clips directory's filesystem is mounted
+      unitConfig.RequiresMountsFor = lib.mkIf (cfg.clipsDir != null) cfg.clipsDir;
     };
 
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
