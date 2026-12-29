@@ -37,25 +37,36 @@ in
           address = "192.168.90.10";
           settings.allow_anonymous = false;
 
-          # Valetudo Larry
-          users.larry = {
-            # Not necessary to add `topic` here, it ends up in the acl automatically.
-            # See `/etc/mosquitto/acl-X.conf`
-            # Needs access to Home Assistant topic and it's own topic
-            acl = [
-              "readwrite homeassistant/#"
-              "readwrite valetudo/Larry/#"
-            ];
-            passwordFile = "${config.sops.secrets."mqtt/valetudo/larry/password".path}";
-          };
-          # Valetudo Harry
-          users.harry = {
-            # Needs access to Home Assistant topic and it's own topic
-            acl = [
-              "readwrite homeassistant/#"
-              "readwrite valetudo/Harry/#"
-            ];
-            passwordFile = "${config.sops.secrets."mqtt/valetudo/harry/password".path}";
+          users = {
+            # Valetudo Larry
+            larry = {
+              # Not necessary to add `topic` here, it ends up in the acl automatically.
+              # See `/etc/mosquitto/acl-X.conf`
+              # Needs access to Home Assistant topic and it's own topic
+              acl = [
+                "readwrite homeassistant/#"
+                "readwrite valetudo/Larry/#"
+              ];
+              passwordFile = "${config.sops.secrets."mqtt/valetudo/larry/password".path}";
+            };
+            # Valetudo Harry
+            harry = {
+              # Needs access to Home Assistant topic and it's own topic
+              acl = [
+                "readwrite homeassistant/#"
+                "readwrite valetudo/Harry/#"
+              ];
+              passwordFile = "${config.sops.secrets."mqtt/valetudo/harry/password".path}";
+            };
+            # BirdNET
+            birdnet = {
+              # Needs access to Home Assistant topic and it's own topic
+              acl = [
+                "readwrite homeassistant/#"
+                "readwrite birdnet/#"
+              ];
+              passwordFile = "${config.sops.secrets."mqtt/birdnet/shed/password".path}";
+            };
           };
         }
       ];
