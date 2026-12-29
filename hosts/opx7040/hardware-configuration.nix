@@ -36,6 +36,12 @@
     ];
   };
 
+  fileSystems."/mnt/backup" = {
+    device = "/dev/disk/by-label/backup";
+    fsType = "ext4";
+    options = [ "nofail" ]; # Allow system to boot without this device
+  };
+
   fileSystems."/mnt/data" = {
     device = "/dev/disk/by-label/data";
     fsType = "ext4";
