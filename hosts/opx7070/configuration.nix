@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   outputs,
   pkgs,
   ...
@@ -14,7 +15,12 @@ in
     ../common
     ./backups.nix
     ./hardware-configuration.nix
+    # WORKAROUND - Use unstable modules for Music Assistant 2.11.x
+    "${inputs.nixpkgs-unstable}/nixos/modules/services/audio/music-assistant.nix"
   ];
+
+  # WORKAROUND - Use unstable modules for Music Assistant 2.11.x
+  disabledModules = [ "services/audio/music-assistant.nix" ];
 
   nixpkgs = {
     overlays = [
@@ -104,6 +110,7 @@ in
       music-assistant = {
         enable = true;
         openFirewall = true;
+        package = pkgs.unstable.music-assistant;
         environmentFiles = [ config.sops.secrets."music_assistant_env".path ];
         providers = [
           "airplay"

@@ -37,12 +37,12 @@ in
         };
         cursor.style = "Underline";
 
-        # Shift+Enter sends ESC + carriage return (\u001b\r)
+        # Shift+Enter sends ESC + carriage return. Nix strings can't express ESC, so it is decoded from a JSON string
         keyboard.bindings = [
           {
             key = "Return";
             mods = "Shift";
-            chars = "\\u001b\\r";
+            chars = builtins.fromJSON ''"\u001b\r"'';
           }
         ];
 
